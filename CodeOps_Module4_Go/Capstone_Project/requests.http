@@ -1,0 +1,27 @@
+@base = http://localhost:8080
+@customerPhone = +251911111111
+@customerPassword = customer123
+
+### Health
+GET {{base}}/v1/healthcheck
+
+### Customer login
+# @name customerLogin
+POST {{base}}/v1/auth/login
+Content-Type: application/json
+
+{"phone":"{{customerPhone}}","password":"{{customerPassword}}"}
+
+### Public dishes
+GET {{base}}/v1/dishes?page=1&limit=20
+
+### Create an order (requires customer token)
+POST {{base}}/v1/orders
+Authorization: Bearer {{customerLogin.response.body.$.data.access_token}}
+Content-Type: application/json
+
+{"area":"Bole","items":[{"dish_id":"d2","quantity":2}]}
+
+### List own orders
+GET {{base}}/v1/orders
+Authorization: Bearer {{customerLogin.response.body.$.data.access_token}}

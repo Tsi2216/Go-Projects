@@ -1,0 +1,7 @@
+.env
+/uploads/
+*.log
+coverage.out
+coverage.html
+.DS_Store
+Thumbs.db

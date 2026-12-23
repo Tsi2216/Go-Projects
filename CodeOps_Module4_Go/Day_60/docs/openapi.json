@@ -1,0 +1,11 @@
+{
+  "openapi":"3.0.3",
+  "info":{"title":"Addis Eats API","version":"1.0.0"},
+  "paths":{
+    "/health":{"get":{"summary":"Health check","responses":{"200":{"description":"OK"}}}},
+    "/menu":{"get":{"summary":"List dishes","responses":{"200":{"description":"OK"}}}},
+    "/menu/{id}":{"get":{"summary":"Get dish","responses":{"200":{"description":"OK"},"404":{"description":"Not found"}}}},
+    "/orders":{"post":{"summary":"Create order","responses":{"201":{"description":"Created"},"400":{"description":"Bad request"},"422":{"description":"Validation error"}}}},
+    "/orders/{id}":{"get":{"summary":"Get order","responses":{"200":{"description":"OK"},"404":{"description":"Not found"}}},"patch":{"summary":"Update order status","responses":{"200":{"description":"OK"},"400":{"description":"Bad request"},"404":{"description":"Not found"},"409":{"description":"Conflict"}}}}
+  }
+}

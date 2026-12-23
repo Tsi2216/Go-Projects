@@ -1,0 +1,29 @@
+DAY 70 INTEGRATION AUDIT — FINDINGS AND TRIAGE
+
+Input inventory:
+- The supplied Go-Programming-Corrected.zip contains Day 51, 52, 53, 54, 55, 56, 57, 58, 59 and 60 snapshots.
+- The supplied go.zip contains 19 screenshots and no Go source files.
+- Day 70 and Day 71 course materials were supplied separately and are retained in evidence/.
+- The source archives do not contain a .git directory, so the original repository commit graph/remotes cannot be inspected or changed here.
+
+Triage:
+1. Day 57 courier endpoints: IMPLEMENTED only as role-scoped courier access to preparing orders and transition to on_the_way/delivered; there is no courier assignment endpoint. Documented limitation.
+2. Day 62 courier permission matrix: PARTIALLY IMPLEMENTED through role checks and scoped order access; full course security matrix cannot be verified because the Day 62 source/assignment was not supplied.
+3. Day 64 image resizing: DEFERRED. Upload accepts JPEG/PNG/WebP and validates content signature/size; resize pipeline is not included.
+4. Day 65 outbox: DEFERRED to Module 5. The job pool is bounded and notification is best-effort; no durable outbox exists.
+5. Day 66 connection hub: DEFERRED. The supplied project did not contain a WebSocket hub implementation. The endpoint provides one-shot SSE snapshot only.
+6. Day 67 support assistant: DOCUMENTED OUT OF SCOPE. Complaint classification uses a local keyword fallback; no external AI provider is configured.
+7. Day 68 five sweeps: scheduler registers all five. Idle limiter cleanup and orphan file cleanup execute. Refresh-token, stream-ticket and outbox sweeps log their non-applicability because those stores are not present in this in-memory implementation.
+
+Known architectural gaps:
+- In-memory data is lost on restart; PostgreSQL is a Module 5 replacement.
+- Demo passwords are plaintext fixtures; replace with a password hashing and user-management flow before deployment.
+- Refresh token rotation/revocation is not persisted.
+- Rate limiting and scheduling are process-local; they do not coordinate multiple replicas.
+- Image scanning with ClamAV and image resizing are not implemented.
+- SSE snapshot is not the WebSocket stream described in Day 71.
+- The provided evidence does not include the Day 61–69 exercise source code or the Day 75 assessment suites; no claim is made that those missing materials were reproduced exactly.
+
+Git preservation:
+- Original Day 51–60 source snapshots are retained byte-for-byte in course_snapshots/.
+- No git repository metadata was included in either ZIP. No commit history was rewritten, deleted or force-pushed.
